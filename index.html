@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио Алексея Пятунина</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #003366; /* Темно-синий - основной цвет школы */
+            --secondary-color: #0056b3; /* Синий */
+            --accent-color: #ffcc00; /* Золотой акцент */
+            --light-color: #ffffff;
+            --dark-color: #1a1a2e;
+            --gray-color: #f5f5f5;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+        }
+
+        .dark-theme {
+            --primary-color: #1a1a2e;
+            --secondary-color: #16213e;
+            --light-color: #0f3460;
+            --dark-color: #e6e6e6;
+            --gray-color: #1e1e2e;
+            --text-dark: #e6e6e6;
+            --text-light: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--light-color);
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .school-badge {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary-color);
+            border: 2px solid white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            background-color: transparent;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            transform: rotate(30deg);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 0 60px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--text-light);
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="white" opacity="0.05"/></svg>');
+        }
+
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            animation: glow 2s infinite alternate;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 25px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .tagline {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: rgba(255, 204, 0, 0.2);
+            border-radius: 30px;
+            border: 1px solid var(--accent-color);
+            font-weight: 600;
+            margin-top: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title h3 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .section-title h3::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-color);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .qualities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .quality {
+            background-color: var(--gray-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: var(--primary-color);
+            border-left: 4px solid var(--accent-color);
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .quality:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .education-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .education-card {
+            background-color: var(--gray-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .education-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--accent-color);
+        }
+
+        .education-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .education-card ul {
+            padding-left: 20px;
+        }
+
+        .education-card li {
+            margin-bottom: 8px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .skill-category {
+            background-color: var(--gray-color);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .skill-category:hover {
+            transform: scale(1.03);
+        }
+
+        .skill-category h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        .skill-category ul {
+            padding-left: 20px;
+        }
+
+        .skill-category li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .skill-category li::before {
+            content: '✓';
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: -20px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: var(--gray-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .project-content p {
+            margin-bottom: 15px;
+        }
+
+        .project-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tool {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .goals-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .goal-card {
+            background-color: var(--gray-color);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            flex: 1;
+            min-width: 250px;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goal-card:hover {
+            transform: scale(1.05);
+        }
+
+        .goal-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .goal-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .goal-card:nth-child(1)::before {
+            content: '1';
+        }
+
+        .goal-card:nth-child(2)::before {
+            content: '2';
+        }
+
+        .goal-card:nth-child(3)::before {
+            content: '3';
+        }
+
+        .goal-card::before {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 4rem;
+            font-weight: bold;
+            color: rgba(0, 0, 0, 0.05);
+            z-index: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-info h4 {
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 8px;
+        }
+
+        .creator-info {
+            text-align: right;
+        }
+
+        .creator-info p {
+            margin-bottom: 8px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 5px rgba(255, 204, 0, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255, 204, 0, 0.8), 0 0 30px rgba(255, 204, 0, 0.6);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+            
+            .creator-info {
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title h3 {
+                font-size: 1.8rem;
+            }
+            
+            .education-grid, .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="school-badge">34</div>
+                <h1>Алексей <span>Пятунин</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#education">Образование</a></li>
+                    <li><a href="#skills">Навыки</a></li>
+                    <li><a href="#projects">Проекты</a></li>
+                    <li><a href="#goals">Цели</a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Алексей Пятунин</h2>
+            <p>Юный специалист в IT и цифровых технологиях из Каменск-Уральского</p>
+            <div class="tagline">Учусь сегодня — создаю завтра</div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h3>Привет! Это я — Алексей</h3>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Мне 12 лет, и я увлечён миром современных технологий. Я учусь не только в обычной школе, но и осваиваю навыки будущего в IT-школе. Мне интересно, как работают нейросети и как с их помощью можно решать сложные задачи. Я открыт новым знаниям и всегда готов к смелым экспериментам в цифровом мире.</p>
+                    <p>Я ученик школы №34 и IT-школы "KIBERone", где изучаю нейросети, цифровые инструменты для учёбы, Яндекс-сервисы и основы программирования.</p>
+                    
+                    <div class="qualities">
+                        <div class="quality">Умный</div>
+                        <div class="quality">Смелый</div>
+                        <div class="quality">Открытый</div>
+                        <div class="quality">Любознательный</div>
+                        <div class="quality">Целеустремленный</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" style="background-color: var(--gray-color);">
+        <div class="container">
+            <div class="section-title">
+                <h3>Мой образовательный путь</h3>
+            </div>
+            <div class="education-grid">
+                <div class="education-card">
+                    <h4>Школа №34, Каменск-Уральский</h4>
+                    <p>Основная школьная программа:</p>
+                    <ul>
+                        <li>Математика</li>
+                        <li>Информатика</li>
+                        <li>Русский язык</li>
+                        <li>Английский язык</li>
+                        <li>Другие предметы</li>
+                    </ul>
+                </div>
+                <div class="education-card">
+                    <h4>IT-школа «KIBERone»</h4>
+                    <p>Современные цифровые технологии:</p>
+                    <ul>
+                        <li><strong>Нейросети и ИИ:</strong> Понимаю, как они учатся и где применяются</li>
+                        <li><strong>Цифровая база для школьника:</strong> Умею организовать учёбу с помощью цифровых инструментов</li>
+                        <li><strong>Яндекс-сервисы:</strong> Работаю с Яндекс Диском, Почтой, Картами</li>
+                        <li><strong>Vibe Coding & AI:</strong> Знаком с основами креативного программирования</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h3>Мои навыки и компетенции</h3>
+            </div>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h4>Цифровая грамотность</h4>
+                    <ul>
+                        <li>Работа с облачными сервисами (Яндекс)</li>
+                        <li>Безопасность в интернете</li>
+                        <li>Организация цифрового пространства</li>
+                        <li>Поиск и анализ информации</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Технологии и программирование</h4>
+                    <ul>
+                        <li>Понимание основ ИИ и нейросетей</li>
+                        <li>Основы креативного программирования</li>
+                        <li>Работа с офисными приложениями</li>
+                        <li>Создание презентаций и проектов</li>
+                    </ul>
+                </div>
+                <div class="skill-category">
+                    <h4>Личные качества</h4>
+                    <ul>
+                        <li>Работа в команде</li>
+                        <li>Любознательность</li>
+                        <li>Ответственность</li>
+                        <li>Умение учиться</li>
+                        <li>Креативное мышление</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" style="background-color: var(--gray-color);">
+        <div class="container">
+            <div class="section-title">
+                <h3>Мои проекты и достижения</h3>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-content">
+                        <h4>Презентация «Нейросеть — мой цифровой помощник»</h4>
+                        <p><strong>Задача:</strong> Объяснить одноклассникам, как нейросети могут помочь в учёбе.</p>
+                        <p><strong>Что я сделал:</strong> Собрал примеры нейросетей (ChatGPT, Kandinsky), показал, как с их помощью сделать доклад или создать иллюстрацию.</p>
+                        <p><strong>Результат:</strong> Интересный доклад на уроке, который получил высокую оценку.</p>
+                        <div class="project-tools">
+                            <span class="tool">PowerPoint</span>
+                            <span class="tool">Canva</span>
+                            <span class="tool">Нейросети</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-content">
+                        <h4>Организация учёбы с помощью цифровой базы</h4>
+                        <p><strong>Задача:</strong> Перестать забывать о домашних заданиях и равномерно готовиться к урокам.</p>
+                        <p><strong>Что я сделал:</strong> Настроил электронный дневник, использовал календарь для напоминаний, создал папки для предметов в Яндекс.Диске.</p>
+                        <p><strong>Результат:</strong> Учёба стала более организованной, повысилась успеваемость.</p>
+                        <div class="project-tools">
+                            <span class="tool">Яндекс.Календарь</span>
+                            <span class="tool">Яндекс.Диск</span>
+                            <span class="tool">Напоминания</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals Section -->
+    <section id="goals">
+        <div class="container">
+            <div class="section-title">
+                <h3>Мои цели</h3>
+            </div>
+            <div class="goals-container">
+                <div class="goal-card">
+                    <div class="goal-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h4>Ближайшая цель</h4>
+                    <p>Углубить знания в программировании на Python</p>
+                </div>
+                <div class="goal-card">
+                    <div class="goal-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h4>На год вперёд</h4>
+                    <p>Создать свой первый IT-проект (чат-бота или интерактивную игру)</p>
+                </div>
+                <div class="goal-card">
+                    <div class="goal-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>Мечта</h4>
+                    <p>Стать востребованным специалистом в сфере искусственного интеллекта и разработки</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="contact-info">
+                    <h4>Давайте общаться!</h4>
+                    <p>Я всегда открыт для интересных идей и новых знакомств</p>
+                    <p><i class="fas fa-user-graduate"></i> Ученик школы №34 и IT-школы "KIBERone"</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Каменск-Уральский</p>
+                    <p><i class="fas fa-quote-left"></i> "Цифровое будущее создаётся сегодня!"</p>
+                </div>
+                <div class="creator-info">
+                    <h4>Создатель сайта</h4>
+                    <p>Алексей Пятунин</p>
+                    <p>Юный IT-специалист и исследователь цифрового мира</p>
+                    <p>Портфолио создано с использованием HTML, CSS и JavaScript</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Портфолио Алексея Пятунина. Школа №34, Каменск-Уральский. Все права защищены.</p>
+                <p>Сайт обновлен: ноябрь 2023</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add animation to elements when they come into view
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('.education-card, .skill-category, .project-card, .goal-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+        
+        // Add hover effect to navigation items
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                this.style.color = '#ffcc00';
+            });
+            
+            link.addEventListener('mouseleave', function() {
+                this.style.color = '';
+            });
+        });
+        
+        // Add current year to footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const yearSpan = document.querySelector('.copyright');
+            if (yearSpan) {
+                const currentYear = new Date().getFullYear();
+                yearSpan.innerHTML = yearSpan.innerHTML.replace('2023', currentYear);
+            }
+        });
+    </script>
+</body>
+</html>
